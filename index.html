@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This Website Shouldn’t Exist</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meme {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    button {
+      padding: 0.6rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: white;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    button:hover {
+      background: #eee;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    .final {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      animation: pop 0.5s ease-out;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <div class="meme" id="meme">😐</div>
+    <h1 id="question">Was this website necessary?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { text: "No.", emoji: "🙂" },
+      { text: "But was it fun?", emoji: "🤔" },
+      { text: "Also no. But here we are.", emoji: "🫠" }
+    ];
+
+    let noCount = 0;
+
+    const questionEl = document.getElementById("question");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const meme = document.getElementById("meme");
+
+    noBtn.addEventListener("click", () => {
+      card.classList.add("shake");
+      setTimeout(() => card.classList.remove("shake"), 400);
+
+      if (noCount < questions.length) {
+        questionEl.textContent = questions[noCount].text;
+        meme.textContent = questions[noCount].emoji;
+        noCount++;
+      }
+
+      // Final stage: NO button dodges cursor
+      if (noCount === questions.length) {
+        noBtn.addEventListener("mouseover", dodgeNoButton);
+      }
+    });
+
+    function dodgeNoButton() {
+      const x = Math.random() * 240 - 120;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1 class="final">
+          Thanks for participating.<br>
+          Emotional damage delivered.
+        </h1>
+      `;
+    });
+  </script>
+</body>
+</html>
