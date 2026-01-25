@@ -1,188 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Be Honest.</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ask Her Out</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div
+        class="tenor-gif-embed"
+        data-postid="22885016"
+        data-share-method="host"
+        data-aspect-ratio="1.04918"
+        data-width="100%"
+      >
+        <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a
+        >from
+        <a href="https://tenor.com/search/manja-stickers">Manja Stickers</a>
+      </div>
+      <script
+        type="text/javascript"
+        async
+        src="https://tenor.com/embed.js"
+      ></script>
+      <h1>DO you like me? 🥺</h1>
+      <!-- <p>~techeonn tera hi hai</p> -->
 
-    body {
-      margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #ffe6e6, #fdfbfb);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .card {
-      background: white;
-      padding: 2rem;
-      border-radius: 14px;
-      width: 90%;
-      max-width: 420px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
-      position: relative;
-      overflow: hidden;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .meme {
-      font-size: 2.6rem;
-      margin-bottom: 0.4rem;
-      animation: float 2s ease-in-out infinite;
-    }
-
-    #gif {
-      width: 120px;
-      margin: 0.5rem auto 1rem;
-      display: block;
-      pointer-events: none;
-    }
-
-    .buttons {
-      margin-top: 1.6rem;
-      position: relative;
-      height: 90px;
-    }
-
-    button {
-      padding: 0.6rem 1.7rem;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 1px solid #333;
-      background: white;
-      cursor: pointer;
-      position: absolute;
-      transition: transform 0.12s ease-out;
-    }
-
-    #yesBtn {
-      left: 50%;
-      transform: translateX(-115%);
-    }
-
-    #noBtn {
-      left: 50%;
-      transform: translateX(15%);
-    }
-
-    .final {
-      font-size: 1.3rem;
-      line-height: 1.6;
-      animation: pop 0.4s ease-out;
-    }
-
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-      100% { transform: translateY(0); }
-    }
-
-    @keyframes pop {
-      0% { transform: scale(0.9); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="card" id="card">
-    <div class="meme" id="meme">🙂</div>
-    <img id="gif" src="https://media.tenor.com/6aKpFz7z6kUAAAAi/cute-bear.gif" alt="cute gif">
-    <h1 id="question">Do you like me?</h1>
-
-    <div class="buttons">
-      <button id="yesBtn">Yes</button>
-      <button id="noBtn">No</button>
+      <div class="btn">
+        <a href="yes.html">Yes</a>
+        <a href="no1.html">No</a>
+      </div>
     </div>
-  </div>
-
-  <script>
-    const stages = [
-      { text: "Think carefully.", emoji: "🤨" },
-      { text: "Don’t answer too fast.", emoji: "😐" },
-      { text: "That didn’t sound convincing.", emoji: "🫠" }
-    ];
-
-    const gifs = [
-      "https://media.tenor.com/6aKpFz7z6kUAAAAi/cute-bear.gif",
-      "https://media.tenor.com/1nJzZ1Zp0TAAAAAi/side-eye.gif",
-      "https://media.tenor.com/2roX3uxz_68AAAAi/peeking.gif",
-      "https://media.tenor.com/hE7t0N3W8yAAAAAi/shy-anime.gif"
-    ];
-
-    const taunts = ["NO?", "ARE YOU SURE", "TRY AGAIN", "LIAR", "🙂"];
-
-    let stageIndex = 0;
-    let panicLevel = 0;
-
-    const questionEl = document.getElementById("question");
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
-    const card = document.getElementById("card");
-    const meme = document.getElementById("meme");
-    const gifEl = document.getElementById("gif");
-    const buttonsBox = document.querySelector(".buttons");
-
-    function escapeNoButton() {
-      const boxRect = buttonsBox.getBoundingClientRect();
-      const btnRect = noBtn.getBoundingClientRect();
-      const padding = 8;
-
-      const maxX = boxRect.width - btnRect.width - padding;
-      const maxY = boxRect.height - btnRect.height - padding;
-
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
-
-      panicLevel++;
-
-      noBtn.textContent = taunts[Math.floor(Math.random() * taunts.length)];
-      noBtn.style.transition = `transform ${Math.max(
-        0.06,
-        0.15 - panicLevel * 0.01
-      )}s cubic-bezier(.17,.67,.83,.67)`;
-
-      noBtn.style.transform = `
-        translate(${x}px, ${y}px)
-        rotate(${Math.random() * 20 - 10}deg)
-      `;
-    }
-
-    noBtn.addEventListener("mouseenter", escapeNoButton);
-    noBtn.addEventListener("click", escapeNoButton);
-
-    noBtn.addEventListener("mouseover", () => {
-      if (stageIndex < stages.length) {
-        questionEl.textContent = stages[stageIndex].text;
-        meme.textContent = stages[stageIndex].emoji;
-        gifEl.src = gifs[stageIndex + 1] || gifs[0];
-        stageIndex++;
-      }
-    });
-
-    yesBtn.addEventListener("click", () => {
-      card.innerHTML = `
-        <img src="https://media.tenor.com/Wx9IEmZZXSoAAAAi/love-you.gif"
-             style="width:150px;margin-bottom:1rem;">
-        <h1 class="final">
-          I knew it 😌💗<br><br>
-          Thanks for being honest.<br>
-          You may now smile.
-        </h1>
-      `;
-    });
-  </script>
-</body>
+  </body>
 </html>
