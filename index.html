@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>This Website Shouldn’t Exist</title>
+  <title>Be Honest.</title>
 
   <style>
     * {
@@ -14,7 +14,7 @@
     body {
       margin: 0;
       height: 100vh;
-      background: #f5f5f5;
+      background: linear-gradient(135deg, #ffe6e6, #fdfbfb);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -24,62 +24,56 @@
     .card {
       background: white;
       padding: 2rem;
-      border-radius: 12px;
+      border-radius: 14px;
       width: 90%;
       max-width: 420px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
       position: relative;
+      overflow: hidden;
     }
 
     h1 {
-      font-size: 1.4rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
     }
 
     .meme {
-      font-size: 2rem;
-      margin-bottom: 1rem;
+      font-size: 2.6rem;
+      margin-bottom: 0.6rem;
       animation: float 2s ease-in-out infinite;
     }
 
     .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
+      margin-top: 1.6rem;
       position: relative;
+      height: 90px;
     }
 
     button {
-      padding: 0.6rem 1.5rem;
+      padding: 0.6rem 1.7rem;
       font-size: 1rem;
       border-radius: 8px;
       border: 1px solid #333;
       background: white;
       cursor: pointer;
-      transition: all 0.25s ease;
+      position: absolute;
+      transition: transform 0.12s ease-out;
     }
 
-    button:hover {
-      background: #eee;
+    #yesBtn {
+      left: 50%;
+      transform: translateX(-115%);
     }
 
-    .shake {
-      animation: shake 0.4s;
+    #noBtn {
+      left: 50%;
+      transform: translateX(15%);
     }
 
     .final {
       font-size: 1.3rem;
       line-height: 1.6;
-      animation: pop 0.5s ease-out;
-    }
-
-    /* Animations */
-    @keyframes shake {
-      0% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      50% { transform: translateX(5px); }
-      75% { transform: translateX(-5px); }
-      100% { transform: translateX(0); }
+      animation: pop 0.4s ease-out;
     }
 
     @keyframes float {
@@ -97,8 +91,8 @@
 
 <body>
   <div class="card" id="card">
-    <div class="meme" id="meme">😐</div>
-    <h1 id="question">Was this website necessary?</h1>
+    <div class="meme" id="meme">🙂</div>
+    <h1 id="question">Do you like me?</h1>
 
     <div class="buttons">
       <button id="yesBtn">Yes</button>
@@ -107,13 +101,22 @@
   </div>
 
   <script>
-    const questions = [
-      { text: "No.", emoji: "🙂" },
-      { text: "But was it fun?", emoji: "🤔" },
-      { text: "Also no. But here we are.", emoji: "🫠" }
+    const stages = [
+      { text: "Think carefully.", emoji: "🤨" },
+      { text: "Don’t answer too fast.", emoji: "😐" },
+      { text: "That didn’t sound convincing.", emoji: "🫠" }
     ];
 
-    let noCount = 0;
+    const taunts = [
+      "NO?",
+      "ARE YOU SURE",
+      "TRY AGAIN",
+      "LIAR",
+      "🙂"
+    ];
+
+    let stageIndex = 0;
+    let panicLevel = 0;
 
     const questionEl = document.getElementById("question");
     const noBtn = document.getElementById("noBtn");
@@ -121,33 +124,47 @@
     const card = document.getElementById("card");
     const meme = document.getElementById("meme");
 
-    noBtn.addEventListener("click", () => {
-      card.classList.add("shake");
-      setTimeout(() => card.classList.remove("shake"), 400);
+    function escapeNoButton() {
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
 
-      if (noCount < questions.length) {
-        questionEl.textContent = questions[noCount].text;
-        meme.textContent = questions[noCount].emoji;
-        noCount++;
-      }
+      const maxX = cardRect.width - btnRect.width - 20;
+      const maxY = cardRect.height - btnRect.height - 20;
 
-      // Final stage: NO button dodges cursor
-      if (noCount === questions.length) {
-        noBtn.addEventListener("mouseover", dodgeNoButton);
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      panicLevel++;
+
+      noBtn.textContent = taunts[Math.floor(Math.random() * taunts.length)];
+      noBtn.style.transition = `transform ${Math.max(
+        0.05,
+        0.15 - panicLevel * 0.01
+      )}s cubic-bezier(.17,.67,.83,.67)`;
+
+      noBtn.style.transform = `
+        translate(${x}px, ${y}px)
+        rotate(${Math.random() * 25 - 12}deg)
+      `;
+    }
+
+    noBtn.addEventListener("mouseenter", escapeNoButton);
+    noBtn.addEventListener("click", escapeNoButton);
+
+    noBtn.addEventListener("mouseover", () => {
+      if (stageIndex < stages.length) {
+        questionEl.textContent = stages[stageIndex].text;
+        meme.textContent = stages[stageIndex].emoji;
+        stageIndex++;
       }
     });
-
-    function dodgeNoButton() {
-      const x = Math.random() * 240 - 120;
-      const y = Math.random() * 200 - 100;
-      noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    }
 
     yesBtn.addEventListener("click", () => {
       card.innerHTML = `
         <h1 class="final">
-          Thanks for participating.<br>
-          Emotional damage delivered.
+          I knew it 😌💗<br><br>
+          Thanks for being honest.<br>
+          You may now smile.
         </h1>
       `;
     });
